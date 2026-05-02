@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Copywriter & Blog Writer — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --cream: #f5f0e8;
+    --warm: #f9f4ea;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --muted: #7a7570;
+    --accent: #2d5a3d;
+    --accent2: #b84a2e;
+    --border: #ddd8cc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: .4;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--ink);
+    padding: 60px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    top: -120px; left: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-right {
+    background: var(--warm);
+    padding: 60px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-right::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 300px; height: 300px;
+    background: var(--gold);
+    opacity: .07;
+    border-radius: 50% 0 0 0;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 2px;
+    width: fit-content;
+    animation: fadeUp .8s ease forwards;
+    opacity: 0;
+  }
+
+  .badge::before {
+    content: '★';
+    font-size: 10px;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 72px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.0;
+    letter-spacing: -1px;
+    animation: fadeUp .8s .2s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-tagline {
+    font-size: 15px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+    max-width: 320px;
+    animation: fadeUp .8s .35s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    animation: fadeUp .8s .5s ease forwards;
+    opacity: 0;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* Right side */
+  .hero-right-label {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+    animation: fadeUp .8s .4s ease forwards;
+    opacity: 0;
+  }
+
+  .services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: fadeUp .8s .55s ease forwards;
+    opacity: 0;
+  }
+
+  .service-pill {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: all .25s ease;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-pill::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gold);
+    transform: scaleY(0);
+    transition: transform .25s ease;
+  }
+
+  .service-pill:hover {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    transform: translateX(4px);
+  }
+
+  .service-pill:hover::before { transform: scaleY(1); }
+
+  .service-icon {
+    font-size: 20px;
+    width: 36px;
+    text-align: center;
+  }
+
+  .service-info { flex: 1; }
+
+  .service-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .service-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .service-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 56px;
+    margin: 64px 0 40px;
+  }
+
+  .section-divider span {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── ABOUT ── */
+  .about-section {
+    padding: 80px 56px;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .section-heading em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .about-body {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #444;
+    margin-top: 20px;
+  }
+
+  .about-body p + p { margin-top: 16px; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .skill-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--ink);
+    padding: 10px 14px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+  }
+
+  .skill-tag::before {
+    content: '✓';
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  /* Tools column */
+  .tools-column {
+    padding-top: 8px;
+  }
+
+  .tool-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tool-name {
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tool-name span { font-size: 18px; }
+
+  .tool-bar-wrap {
+    width: 120px;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .tool-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px;
+    animation: barGrow 1.2s ease forwards;
+    transform-origin: left;
+  }
+
+  @keyframes barGrow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  /* ── PORTFOLIO ── */
+  .portfolio-section {
+    padding: 80px 56px;
+    background: var(--ink);
+  }
+
+  .portfolio-section .section-eyebrow { color: var(--gold); }
+  .portfolio-section .section-heading { color: #fff; }
+
+  .portfolio-grid {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .portfolio-card {
+    background: #1a1916;
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: all .3s ease;
+    cursor: default;
+  }
+
+  .portfolio-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .4s ease;
+  }
+
+  .portfolio-card:hover::before { transform: scaleX(1); }
+  .portfolio-card:hover { background: #221f1c; }
+
+  .card-category {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+
+  .card-excerpt {
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 20px;
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .meta-chip {
+    font-size: 11px;
+    padding: 4px 10px;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: rgba(201,168,76,0.7);
+    border-radius: 2px;
+  }
+
+  .card-result {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .card-result strong {
+    color: var(--gold-light);
+    font-weight: 500;
+  }
+
+  /* ── PROCESS ── */
+  .process-section {
+    padding: 80px 56px;
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    margin-top: 48px;
+    background: var(--border);
+  }
+
+  .process-step {
+    background: var(--cream);
+    padding: 36px 28px;
+    position: relative;
+  }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .step-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .step-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-section {
+    padding: 80px 56px;
+    background: #faf6ee;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .testimonial-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 32px;
+    border-radius: 4px;
+    position: relative;
+  }
+
+  .testimonial-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    color: var(--gold);
+    opacity: .2;
+    position: absolute;
+    top: 10px; left: 24px;
+    line-height: 1;
+  }
+
+  .testimonial-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 20px;
+    padding-top: 16px;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .author-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #fff;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .author-info {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .stars {
+    color: var(--gold);
+    font-size: 12px;
+    margin-top: 2px;
+    letter-spacing: 1px;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 100px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+
+  .cta-section .section-heading {
+    font-size: clamp(36px, 4vw, 60px);
+    max-width: 700px;
+    margin: 0 auto 16px;
+  }
+
+  .cta-sub {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 500px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--ink);
+    color: #fff;
+    padding: 16px 36px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .5px;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: all .25s ease;
+    border: 2px solid var(--ink);
+  }
+
+  .btn-primary:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--ink);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--ink);
+    padding: 16px 36px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .5px;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: all .25s ease;
+    border: 2px solid var(--border);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--ink);
+    transform: translateY(-2px);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 32px 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: #fff;
+  }
+
+  .footer-brand em { color: var(--gold); font-style: italic; }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .footer-tags {
+    display: flex;
+    gap: 12px;
+  }
+
+  .footer-tag {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-left, .hero-right { padding: 48px 32px; }
+    .about-section { grid-template-columns: 1fr; gap: 40px; padding: 60px 32px; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .portfolio-section, .process-section, .testimonials-section, .cta-section { padding: 60px 32px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════ HERO ══════ -->
+<section class="hero">
+  <div class="hero-left">
+    <div>
+      <div class="badge">Available for New Projects</div>
+    </div>
+
+    <div>
+      <div class="hero-name">
+        SEO<br><em>Copywriter</em><br>&amp; Blog<br>Writer
+      </div>
+      <p class="hero-tagline" style="margin-top:24px;">
+        I write content that ranks on Google <em style="color:var(--gold);font-style:italic;">and</em> converts readers into buyers. Every word is intentional.
+      </p>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">150+</div>
+        <div class="stat-label">Projects Done</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Satisfaction</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5★</div>
+        <div class="stat-label">Fiverr Rating</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <p class="hero-right-label">What I Offer</p>
+    <div class="services-list">
+      <div class="service-pill">
+        <div class="service-icon">📝</div>
+        <div class="service-info">
+          <div class="service-title">SEO Blog Article <span style="font-size:10px;color:var(--accent);font-weight:600;background:#e8f5ec;padding:2px 6px;border-radius:2px;margin-left:4px;">POPULAR</span></div>
+          <div class="service-desc">1000–1500 words · keyword-optimized</div>
+        </div>
+        <div class="service-price">from $15</div>
+      </div>
+      <div class="service-pill">
+        <div class="service-icon">📄</div>
+        <div class="service-info">
+          <div class="service-title">Long-form Blog Article</div>
+          <div class="service-desc">2000–2500 words · pillar content</div>
+        </div>
+        <div class="service-price">from $30</div>
+      </div>
+      <div class="service-pill">
+        <div class="service-icon">🔍</div>
+        <div class="service-info">
+          <div class="service-title">Landing Page Copy</div>
+          <div class="service-desc">Conversion-focused · SEO-optimized</div>
+        </div>
+        <div class="service-price">from $35</div>
+      </div>
+      <div class="service-pill">
+        <div class="service-icon">📊</div>
+        <div class="service-info">
+          <div class="service-title">Keyword Research</div>
+          <div class="service-desc">10–20 keywords + content plan</div>
+        </div>
+        <div class="service-price">from $15</div>
+      </div>
+      <div class="service-pill">
+        <div class="service-icon">✏️</div>
+        <div class="service-info">
+          <div class="service-title">Content Editing & SEO Fix</div>
+          <div class="service-desc">Audit + rewrite of existing content</div>
+        </div>
+        <div class="service-price">from $10</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ ABOUT ══════ -->
+<section class="about-section">
+  <div class="reveal">
+    <p class="section-eyebrow">About Me</p>
+    <h2 class="section-heading">Words That Work<br><em>On Google</em></h2>
+    <div class="about-body">
+      <p>I'm an SEO copywriter with 5+ years of experience helping businesses grow their organic traffic. I combine data-driven keyword research with compelling storytelling to create content that both search engines and humans love.</p>
+      <p>My background spans SaaS, e-commerce, finance, health & wellness, and lifestyle niches. I've helped clients grow from 0 to 50,000+ monthly visitors using strategic content alone.</p>
+      <p>Every article I write follows proven on-page SEO frameworks while maintaining a natural, engaging voice — no keyword stuffing, no fluff.</p>
+    </div>
+    <div class="skills-grid" style="margin-top:28px;">
+      <div class="skill-tag">On-Page SEO Optimization</div>
+      <div class="skill-tag">Keyword Research & Mapping</div>
+      <div class="skill-tag">Long-form Blog Articles</div>
+      <div class="skill-tag">E-commerce Copy</div>
+      <div class="skill-tag">Landing Page Copy</div>
+      <div class="skill-tag">Meta Titles & Descriptions</div>
+      <div class="skill-tag">Content Strategy</div>
+      <div class="skill-tag">Competitor Analysis</div>
+    </div>
+  </div>
+
+  <div class="tools-column reveal">
+    <p class="section-eyebrow" style="margin-bottom:20px;">Tools & Expertise</p>
+    <div class="tool-item">
+      <div class="tool-name"><span>🔬</span> Ahrefs / SEMrush</div>
+      <div class="tool-bar-wrap"><div class="tool-bar" style="width:95%"></div></div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-name"><span>📈</span> Google Search Console</div>
+      <div class="tool-bar-wrap"><div class="tool-bar" style="width:92%"></div></div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-name"><span>📝</span> Surfer SEO</div>
+      <div class="tool-bar-wrap"><div class="tool-bar" style="width:88%"></div></div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-name"><span>🧩</span> Yoast / RankMath</div>
+      <div class="tool-bar-wrap"><div class="tool-bar" style="width:90%"></div></div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-name"><span>🖊️</span> Copyscape</div>
+      <div class="tool-bar-wrap"><div class="tool-bar" style="width:100%"></div></div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-name"><span>🤖</span> Clearscope / Frase</div>
+      <div class="tool-bar-wrap"><div class="tool-bar" style="width:82%"></div></div>
+    </div>
+
+    <div style="margin-top:40px; padding:28px; background:#fff; border:1px solid var(--border); border-radius:4px;">
+      <p style="font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:14px;">Niches I Cover</p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <span style="font-size:12px; padding:5px 12px; background:var(--cream); border-radius:2px; color:var(--ink);">SaaS / Tech</span>
+        <span style="font-size:12px; padding:5px 12px; background:var(--cream); border-radius:2px; color:var(--ink);">E-commerce</span>
+        <span style="font-size:12px; padding:5px 12px; background:var(--cream); border-radius:2px; color:var(--ink);">Finance</span>
+        <span style="font-size:12px; padding:5px 12px; background:var(--cream); border-radius:2px; color:var(--ink);">Health & Wellness</span>
+        <span style="font-size:12px; padding:5px 12px; background:var(--cream); border-radius:2px; color:var(--ink);">Travel</span>
+        <span style="font-size:12px; padding:5px 12px; background:var(--cream); border-radius:2px; color:var(--ink);">Real Estate</span>
+        <span style="font-size:12px; padding:5px 12px; background:var(--cream); border-radius:2px; color:var(--ink);">Marketing</span>
+        <span style="font-size:12px; padding:5px 12px; background:var(--cream); border-radius:2px; color:var(--ink);">Lifestyle</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ PORTFOLIO ══════ -->
+<section class="portfolio-section">
+  <div class="reveal">
+    <p class="section-eyebrow">Work Samples</p>
+    <h2 class="section-heading">Featured <em style="font-style:italic;color:var(--gold);">Writing</em></h2>
+  </div>
+
+  <div class="portfolio-grid">
+
+    <div class="portfolio-card reveal">
+      <div class="card-category">SaaS / Blog Post</div>
+      <div class="card-title">"10 Project Management Tools That Will Replace Your Spreadsheets in 2024"</div>
+      <div class="card-excerpt">A comprehensive comparison guide targeting high-intent B2B buyers. Structured with H2/H3 headers, internal links, FAQ schema, and NLP-optimized paragraphs.</div>
+      <div class="card-meta">
+        <span class="meta-chip">2,400 words</span>
+        <span class="meta-chip">Listicle</span>
+        <span class="meta-chip">B2B</span>
+      </div>
+      <div class="card-result">📈 Result: <strong>Page 1 ranking</strong> in 3 months for target keyword (2.1K/mo)</div>
+    </div>
+
+    <div class="portfolio-card reveal">
+      <div class="card-category">E-commerce / Product Copy</div>
+      <div class="card-title">"Organic Skincare Landing Page — Full Funnel Copy"</div>
+      <div class="card-excerpt">Hero headline, benefit sections, social proof blocks, and CTA copy written to maximize conversion. Keyword-aware without sounding robotic.</div>
+      <div class="card-meta">
+        <span class="meta-chip">Landing Page</span>
+        <span class="meta-chip">Conversion Copy</span>
+        <span class="meta-chip">D2C</span>
+      </div>
+      <div class="card-result">💰 Result: <strong>+34% conversion rate</strong> vs. previous page</div>
+    </div>
+
+    <div class="portfolio-card reveal">
+      <div class="card-category">Finance / Pillar Article</div>
+      <div class="card-title">"The Complete Guide to Index Fund Investing for Beginners"</div>
+      <div class="card-excerpt">4,000-word pillar page with table of contents, structured data markup, internal link clusters, and E-E-A-T signals to build topical authority.</div>
+      <div class="card-meta">
+        <span class="meta-chip">4,000 words</span>
+        <span class="meta-chip">Pillar Content</span>
+        <span class="meta-chip">Finance</span>
+      </div>
+      <div class="card-result">📊 Result: <strong>1,200+ organic visits/mo</strong> within 6 months</div>
+    </div>
+
+    <div class="portfolio-card reveal">
+      <div class="card-category">Health & Wellness / Blog</div>
+      <div class="card-title">"Intermittent Fasting: A Doctor-Reviewed Beginner's Guide"</div>
+      <div class="card-excerpt">YMYL-sensitive article written with medical accuracy, expert quotes, and strong E-E-A-T signals. Optimized for featured snippet targeting.</div>
+      <div class="card-meta">
+        <span class="meta-chip">3,100 words</span>
+        <span class="meta-chip">YMYL</span>
+        <span class="meta-chip">E-E-A-T</span>
+      </div>
+      <div class="card-result">⭐ Result: <strong>Featured snippet captured</strong> for main keyword</div>
+    </div>
+
+    <div class="portfolio-card reveal">
+      <div class="card-category">Travel / Content Series</div>
+      <div class="card-title">"7 Days in Bali: The Only Itinerary You'll Need (2024)"</div>
+      <div class="card-excerpt">Informational travel article with schema markup, geo-specific keywords, and image alt-text strategy. Part of a 12-article cluster.</div>
+      <div class="card-meta">
+        <span class="meta-chip">1,800 words</span>
+        <span class="meta-chip">Geo SEO</span>
+        <span class="meta-chip">Travel</span>
+      </div>
+      <div class="card-result">📍 Result: <strong>Top 3 position</strong> in target city searches</div>
+    </div>
+
+    <div class="portfolio-card reveal">
+      <div class="card-category">Real Estate / Local SEO</div>
+      <div class="card-title">"Best Neighborhoods in Austin TX for Young Professionals"</div>
+      <div class="card-excerpt">Local SEO article targeting high-value buyers. Structured around entity SEO principles with schema markup and map-pack optimization signals.</div>
+      <div class="card-meta">
+        <span class="meta-chip">2,200 words</span>
+        <span class="meta-chip">Local SEO</span>
+        <span class="meta-chip">Real Estate</span>
+      </div>
+      <div class="card-result">🏠 Result: <strong>2× organic leads</strong> for the agency within 60 days</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════ PROCESS ══════ -->
+<section class="process-section">
+  <div class="reveal" style="text-align:center; margin-bottom: 0;">
+    <p class="section-eyebrow">How I Work</p>
+    <h2 class="section-heading">My <em>Process</em></h2>
+  </div>
+
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="step-num">01</div>
+      <div class="step-title">Keyword & Intent Research</div>
+      <div class="step-desc">I analyze search volume, competition, and user intent to pick keywords that actually convert, not just drive traffic.</div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">02</div>
+      <div class="step-title">Competitor Analysis</div>
+      <div class="step-desc">I study the top 5–10 ranking pages to find content gaps and opportunities to outperform them strategically.</div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">03</div>
+      <div class="step-title">SEO-First Writing</div>
+      <div class="step-desc">Every piece is written around a clear semantic structure: proper H tags, NLP keywords, internal links, and schema-ready formatting.</div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">04</div>
+      <div class="step-title">Review & Delivery</div>
+      <div class="step-desc">You receive a fully formatted Google Doc with title, meta, and headers — ready to publish immediately. Revisions included.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ TESTIMONIALS ══════ -->
+<section class="testimonials-section">
+  <div class="reveal" style="text-align:center;">
+    <p class="section-eyebrow">Client Reviews</p>
+    <h2 class="section-heading">What Clients <em>Say</em></h2>
+  </div>
+
+  <div class="testimonials-grid">
+
+    <div class="testimonial-card reveal">
+      <div class="testimonial-text">
+        Absolutely incredible work. The article ranked on page 1 within 6 weeks and brought us 800+ new visitors per month. The writing felt natural, not robotic — and the SEO structure was perfect. Will definitely order again.
+      </div>
+      <div class="testimonial-author">
+        <div class="author-avatar">MK</div>
+        <div>
+          <div class="author-name">Marcus K.</div>
+          <div class="author-info">SaaS Founder, UK</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal">
+      <div class="testimonial-text">
+        I've hired many copywriters on Fiverr, but this one stands out. She understood our brand voice instantly and delivered landing page copy that increased our conversion rate by over 30%. Highly professional.
+      </div>
+      <div class="testimonial-author">
+        <div class="author-avatar">SR</div>
+        <div>
+          <div class="author-name">Sofia R.</div>
+          <div class="author-info">E-commerce Owner, USA</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal">
+      <div class="testimonial-text">
+        Fast delivery, great communication, and the content was exactly what we needed. The keyword research report alone was worth twice the price. Our blog traffic doubled in 3 months.
+      </div>
+      <div class="testimonial-author">
+        <div class="author-avatar">JL</div>
+        <div>
+          <div class="author-name">James L.</div>
+          <div class="author-info">Digital Marketing Agency, AU</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal">
+      <div class="testimonial-text">
+        We needed YMYL content that could pass Google's quality guidelines. Not only did the article meet E-E-A-T standards, it also outranked established competitor sites. Exceptional expertise.
+      </div>
+      <div class="testimonial-author">
+        <div class="author-avatar">NP</div>
+        <div>
+          <div class="author-name">Nina P.</div>
+          <div class="author-info">Health Startup, CA</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════ CTA ══════ -->
+<section class="cta-section reveal">
+  <p class="section-eyebrow">Ready to Rank?</p>
+  <h2 class="section-heading">Let's Build Content<br><em>That Gets Found</em></h2>
+  <p class="cta-sub">Whether you need one article or a full content strategy, I'm here to help your business grow organically.</p>
+  <div class="cta-buttons">
+    <a href="#" class="btn-primary">→ Order on Fiverr</a>
+    <a href="#" class="btn-secondary">📄 View Sample Articles</a>
+  </div>
+  <p style="margin-top:32px; font-size:12px; color:var(--muted); letter-spacing:1px;">⚡ Delivery in 2–3 days &nbsp;·&nbsp; 🔄 Free revisions until you're happy &nbsp;·&nbsp; ✅ 100% original · Copyscape checked</p>
+  <div style="margin-top:28px; display:inline-flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--border); padding:14px 24px; border-radius:4px;">
+    <span style="font-size:20px;">🎁</span>
+    <div style="text-align:left;">
+      <div style="font-size:13px; font-weight:500; color:var(--ink);">New Client Offer — First article with FREE keyword research included</div>
+      <div style="font-size:11px; color:var(--muted); margin-top:2px;">Limited slots · Message me before ordering</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <div class="footer-brand">SEO <em>Copywriter</em></div>
+  <div class="footer-tags">
+    <span class="footer-tag">SEO WRITING</span>
+    <span class="footer-tag">·</span>
+    <span class="footer-tag">BLOG CONTENT</span>
+    <span class="footer-tag">·</span>
+    <span class="footer-tag">COPYWRITING</span>
+  </div>
+  <div class="footer-copy">Fiverr Portfolio · 2024</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
